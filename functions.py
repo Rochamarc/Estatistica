@@ -61,7 +61,7 @@ def montar_tabela(amostragem: list, freq_abs: list, freq_rel: list, index=False)
     
     return final
 
-def arrendondar(valor: float, valor_arredondamento: int) -> float:
+def arredondar_valor(valor: float, valor_arredondamento: int) -> float:
     if valor_arredondamento == 0:
         return round(valor)
     return round(valor, valor_arredondamento)
@@ -71,12 +71,12 @@ def media_aritmetica(valores: list) -> float:
     """
     return sum(valores) / len(valores)
 
-def media_ponderada(valores: list, pesos: list, arrendondar=False, valor_arredondamento=0) -> float:
+def media_ponderada(valores: list, pesos: list, arredondar_valor=False, valor_arredondamento=0) -> float:
     """
     """
     val = sum(valores) / sum(pesos)
-    if arrendondar:
-        return arrendondar(val, valor_arredondamento)
+    if arredondar_valor:
+        return arredondar_valor(val, valor_arredondamento)
     return val
 
 def frequencia_acumulada(freq_abs: list) -> list[int]:
@@ -103,25 +103,37 @@ def frequencia_acumulada(freq_abs: list) -> list[int]:
 
     return freq_acumulada
 
-def dif_media(media: int | float, freq_abs: list[int | float], arredondar=False, valor_arredondamento=0) -> list[float]:
+def dif_media(media: int | float, pontos_medio: list[int | float], 
+              arredondar=False, valor_arredondamento=0) -> list[float]:
     """
     """
     if arredondar:
-        return [ arrendondar(abs(val - media), valor_arredondamento) for val in freq_abs ]
-    return [ abs(val - media) for val in freq_abs ]
+        return [ arredondar_valor(abs(val - media), valor_arredondamento) for val in pontos_medio ]
+    return [ abs(val - media) for val in pontos_medio ]
 
-def dif_media_pela_freq(freq_abs: list[int | float], dif_media: list[float | int], arredondar=False, valor_arredondamento=0) -> list[float]:
+
+def variancia(media: int | float, pontos_medio: list[int | float], 
+              arredondar=False, valor_arredondamento=0) -> list[float]:
     """
     """
     if arredondar:
-        return [ arrendondar(freq_abs[i] * dif_media[i], valor_arredondamento) for i in range(len(freq_abs)) ]
+        return [ round((val - media)**2, valor_arredondamento) for val in pontos_medio ]
+    return [ (val - media)**2 for val in pontos_medio ]
+
+def dif_media_pela_freq(freq_abs: list[int | float], dif_media: list[float | int], 
+                        arredondar=False, valor_arredondamento=0) -> list[float]:
+    """
+    """
+    if arredondar:
+        return [ arredondar_valor(freq_abs[i] * dif_media[i], valor_arredondamento) for i in range(len(freq_abs)) ]
     return [ freq_abs[i] * dif_media[i] for i in range(len(freq_abs)) ]
 
-def desvio_medio(dif_media: list[float], freq_abs: list[int], arredondar=False, valor_arredondamento=0) -> float:
+def desvio_medio(dif_media: list[float], freq_abs: list[int],
+                 arredondar=False, valor_arredondamento=0) -> float:
     """
     """
     if arredondar:
-        return arredondar(sum(dif_media) / sum(freq_abs), valor_arredondamento)
+        return arredondar_valor(sum(dif_media) / sum(freq_abs), valor_arredondamento)
     return sum(dif_media) / sum(freq_abs)
 
 if __name__ == "__main__":
